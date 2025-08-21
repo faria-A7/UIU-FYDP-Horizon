@@ -26,47 +26,40 @@ session_start();
                 </tr>
             </thead>
            <?php
-include('db.php');
+            include('db.php');
 
+            $sid = $_SESSION['id'];
 
-$sid = $_SESSION['id'];
+            $gidQuery = "SELECT DISTINCT gid FROM `members` WHERE memid = $sid AND status = 'Accepted'";
+            $gidResult = mysqli_query($conn, $gidQuery);
 
+            while ($gidRow = mysqli_fetch_assoc($gidResult)) {
+                $specificGid = $gidRow['gid'];
 
-$gidQuery = "SELECT DISTINCT gid FROM `members` WHERE memid = $sid AND status = 'Accepted'";
-$gidResult = mysqli_query($conn, $gidQuery);
+                $s = "SELECT * FROM `members` WHERE gid = '$specificGid' AND status = 'Accepted'";
+                $result = mysqli_query($conn, $s);
 
-
-while ($gidRow = mysqli_fetch_assoc($gidResult)) {
-    $specificGid = $gidRow['gid'];
-
-    
-    $s = "SELECT * FROM `members` WHERE gid = '$specificGid' AND status = 'Accepted'";
-    $result = mysqli_query($conn, $s);
-
-    while ($row = mysqli_fetch_array($result)) {
-        $gid = $row['gid'];
-        $gname = $row['gname'];
-        $memid = $row['memid'];
-        $mname = $row['mname'];
-        $topic = $row['topic'];
-        $status = $row['status'];
-        ?>
-        <tbody>
-            <tr>
-                <td><?php echo $mname ?></td>
-                <td><?php echo $memid ?></td>
-               
-                <td>
-                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#viewProfileModal">View Profile</button>
-                </td>
-            </tr>
-        </tbody>
-    <?php
-    }
-}
-?>
-
-
+                while ($row = mysqli_fetch_array($result)) {
+                    $gid = $row['gid'];
+                    $gname = $row['gname'];
+                    $memid = $row['memid'];
+                    $mname = $row['mname'];
+                    $topic = $row['topic'];
+                    $status = $row['status'];
+                    ?>
+                    <tbody>
+                        <tr>
+                            <td><?php echo $mname ?></td>
+                            <td><?php echo $memid ?></td>
+                            <td>
+                                <button class="btn btn-primary btn-view-profile" data-bs-toggle="modal" data-bs-target="#viewProfileModal" data-memid="<?php echo $memid; ?>">View Profile</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <?php
+                }
+            }
+            ?>
         </table>
     </div>
 
@@ -75,10 +68,10 @@ while ($gidRow = mysqli_fetch_assoc($gidResult)) {
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Faculty Profile</h5>
+                    <h5 class="modal-title" id="exampleModalLabel">Student Profile</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body" id="profileModalBody">
                     <!-- Add content for the profile here -->
                 </div>
                 <div class="modal-footer">
@@ -94,27 +87,50 @@ while ($gidRow = mysqli_fetch_assoc($gidResult)) {
         document.addEventListener('DOMContentLoaded', function () {
             // Get the table and search input element
             const facultyTable = document.getElementById('facultyTable');
-            const searchInput = document.getElementById('searchInput');
 
-            // Add event listener for the search input
-            searchInput.addEventListener('input', function () {
-                const searchText = searchInput.value.toLowerCase();
+            // Add event listener for the View Profile buttons
+            facultyTable.addEventListener('click', function (event) {
+                if (event.target.classList.contains('btn-view-profile')) {
+                    const memid = event.target.getAttribute('data-memid');
 
-                // Loop through each row in the table body
-                const rows = facultyTable.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
-                for (let i = 0; i < rows.length; i++) {
-                    const row = rows[i];
-                    const facultyName = row.getElementsByTagName('td')[0].innerText.toLowerCase();
-                    const facultyField = row.getElementsByTagName('td')[1].innerText.toLowerCase();
-
-                    // Show or hide the row based on the search text in name or field
-                    if (facultyName.includes(searchText) || facultyField.includes(searchText)) {
-                        row.style.display = '';
-                    } else {
-                        row.style.display = 'none';
-                    }
+                    // Fetch student data using AJAX
+                    fetch('fetchStudent.php?memid=' + memid)
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error(`HTTP error! Status: ${response.status}`);
+                            }
+                            return response.json();
+                        })
+                        .then(studentData => {
+                            // Display student data in the modal
+                            displayStudentData(studentData);
+                        })
+                        .catch(error => console.error('Error fetching student data:', error));
                 }
             });
+
+            function displayStudentData(studentData) {
+                const profileModalBody = document.getElementById('profileModalBody');
+
+                // Construct the HTML to display student data
+                const html = `
+                    <p>Name: ${studentData.name}</p>
+                    <p>Email: ${studentData.email}</p>
+                    <p>Department: ${studentData.department}</p>
+                    <p>About Me: ${studentData.aboutme}</p>
+                    <p>Complete Projects: ${studentData.completeproj}</p>
+                    <p>Interests: ${studentData.interests}</p>
+                    <p>Publication: ${studentData.publication}</p>
+                    <img src="${studentData.profilePic}" alt="Profile Picture" style="width: 300px; height: 300px;">
+                `;
+
+                // Set the HTML content of the modal body
+                profileModalBody.innerHTML = html;
+
+                // Show the modal
+                const viewProfileModal = new bootstrap.Modal(document.getElementById('viewProfileModal'));
+                viewProfileModal.show();
+            }
         });
     </script>
 </body>

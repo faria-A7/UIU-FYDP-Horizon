@@ -37,7 +37,7 @@ include('db.php');
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-dark navbar-custom fixed-top">
+    <!-- <nav class="navbar navbar-dark navbar-custom fixed-top">
         <div class="container-fluid">
             <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -70,7 +70,11 @@ include('db.php');
                 </div>
             </div>
         </div>
-    </nav>
+    </nav> -->
+
+    <div>
+        <?php include 'adminnavbar.php';?>
+    </div>
     <br> <br><br><br><br>
     <div class="container mt-5">
         <h2 class="text-center">Faculty List</h2> <br><hr>

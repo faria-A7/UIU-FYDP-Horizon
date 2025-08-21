@@ -45,7 +45,7 @@
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-dark navbar-custom fixed-top">
+    <!-- <nav class="navbar navbar-dark navbar-custom fixed-top">
         <div class="container-fluid">
             <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -64,13 +64,18 @@
                             <a class="nav-link active" aria-current="page" href="mentors.php">All Mentors</a><hr>
                             <a class="nav-link active" aria-current="page" href="applicants.php">Requests</a><hr>
                             <a class="nav-link active" aria-current="page" href="#">All Groups</a><hr>
+                            <a class="nav-link active" aria-current="page" href="logout.php">Logout</a>
+
                            
                         </li>
                     </ul>
                 </div>
             </div>
         </div>
-    </nav>
+    </nav> -->
+    <div>
+        <?php include 'adminnavbar.php';?>
+    </div>
 <br><br><br><br>
     <div class="container mt-5">
         <h2 class="text-center">Admin Panel</h2> <br> <hr>
@@ -79,8 +84,8 @@
         <div class="text-center">
             <button class="btn btn-primary" style="width: 500px;" onclick="toggleAddTeacherForm()">Add Teacher +</button>
         </div>
-        
-                    
+
+
 
         <div id="addTeacherForm" style="display: none;">
             <h2 class="mt-4 mb-4 text-center">Add Teacher</h2>
@@ -110,6 +115,21 @@
 
     </div>
 
+    </div>
+        <div class="mt-5 mb-5 text-center">
+    <h3>Department Notice</h3>
+    <div class="container mt-3">
+        <div class="alert alert-info" role="alert">
+            <strong>Important Notice:</strong> Section Selection and Course Evalution Notice publishh Soon!
+        </div>
+    </div>
+</div>
+<div class="mt-5 mb-5 text-center">
+    <h3>Department Achievements</h3>
+    <div class="container mt-3">
+<p>Global Blockchain Champion</p>        <!-- Add more content as needed -->
+    </div>
+</div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
 
     <script>

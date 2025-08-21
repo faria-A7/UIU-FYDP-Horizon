@@ -41,7 +41,7 @@ include('db.php');
                     <td><?php echo $name ?></td>
                     <td><?php echo $field ?></td>
                     <td>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#viewProfileModal">View Profile</button>
+                        <button class="btn btn-primary view-profile-btn" data-bs-toggle="modal" data-bs-target="#viewProfileModal" data-faculty-id="<?php echo $id; ?>">View Profile</button>
                     </td>
                 </tr>
                 <!-- Add more faculty rows as needed -->
@@ -52,50 +52,73 @@ include('db.php');
 
     <!-- Modal for View Profile -->
     <div class="modal fade" id="viewProfileModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Faculty Profile</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <!-- Add content for the profile here -->
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <!-- Add additional buttons if needed -->
-                </div>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Faculty Profile</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="profileContent">
+                <!-- Content will be dynamically added here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <!-- Add additional buttons if needed -->
             </div>
         </div>
     </div>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Get the table and search input element
-            const facultyTable = document.getElementById('facultyTable');
-            const searchInput = document.getElementById('searchInput');
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+<script>
+   document.addEventListener('DOMContentLoaded', function () {
+    const facultyTable = document.getElementById('facultyTable');
+    const modalBody = document.getElementById('profileContent');
 
-            // Add event listener for the search input
-            searchInput.addEventListener('input', function () {
-                const searchText = searchInput.value.toLowerCase();
+    
+    facultyTable.addEventListener('click', function (event) {
+        const targetButton = event.target.closest('.view-profile-btn');
+        if (targetButton) {
+            const facultyId = targetButton.getAttribute('data-faculty-id');
 
-                // Loop through each row in the table body
-                const rows = facultyTable.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
-                for (let i = 0; i < rows.length; i++) {
-                    const row = rows[i];
-                    const facultyName = row.getElementsByTagName('td')[0].innerText.toLowerCase();
-                    const facultyField = row.getElementsByTagName('td')[1].innerText.toLowerCase();
+            
+            fetchFacultyInformation(facultyId);
+        }
+    });
 
-                    // Show or hide the row based on the search text in name or field
-                    if (facultyName.includes(searchText) || facultyField.includes(searchText)) {
-                        row.style.display = '';
-                    } else {
-                        row.style.display = 'none';
-                    }
-                }
-            });
-        });
-    </script>
+    function fetchFacultyInformation(facultyId) {
+        
+        const url = `get_faculty_information.php?id=${facultyId}`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+      
+                const contentHTML = `
+                    <img src="${data.tprofileData.image_path}" alt="Profile Image" style="width: 200px; height: auto;">
+                    <p>Name: ${data.facultyData.name}</p>
+                    <p>Field: ${data.facultyData.field}</p>
+                    <!-- Add more faculty information as needed -->
+                    <h4>Biography:</h4>
+                    <p>${data.tprofileData.biography}</p>
+                    <h4>Education:</h4>
+                    <p>${data.tprofileData.education}</p>
+                    <h4>Activities:</h4>
+                    <p>${data.tprofileData.activities}</p>
+                    <h4>Publications:</h4>
+                    <p>${data.tprofileData.publication}</p>
+                `;
+                modalBody.innerHTML = contentHTML;
+
+                // Show the modal
+                const viewProfileModal = new bootstrap.Modal(document.getElementById('viewProfileModal'));
+                viewProfileModal.show();
+            })
+            .catch(error => console.error('Error fetching faculty information:', error));
+    }
+});
+
+</script>
+
 </body>
 </html>

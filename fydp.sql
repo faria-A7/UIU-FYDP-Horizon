@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 25, 2023 at 08:22 AM
+-- Generation Time: Dec 12, 2023 at 07:33 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -20,6 +20,25 @@ SET time_zone = "+00:00";
 --
 -- Database: `fydp`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admin`
+--
+
+CREATE TABLE `admin` (
+  `id` int(255) NOT NULL,
+  `username` varchar(200) NOT NULL,
+  `password` varchar(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `admin`
+--
+
+INSERT INTO `admin` (`id`, `username`, `password`) VALUES
+(1, 'admin', 'admin');
 
 -- --------------------------------------------------------
 
@@ -42,7 +61,8 @@ CREATE TABLE `application` (
 --
 
 INSERT INTO `application` (`id`, `gid`, `topic`, `supervisor1ID`, `supervisor2ID`, `supervisor3ID`, `status`) VALUES
-(1, '12', 'Deep Learning', '1', '2', '3', 'Pending');
+(1, '12', 'Deep Learning', '1', '2', '3', 'Pending'),
+(2, '12', 'Agartala conspiracy case', '1', '3', '2', 'Pending');
 
 -- --------------------------------------------------------
 
@@ -64,6 +84,29 @@ CREATE TABLE `assign` (
 
 INSERT INTO `assign` (`id`, `gid`, `supervisor`, `supervisorid`, `status`) VALUES
 (5, '12', 'Suman Ahmed', '2', 'Accepted');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `blogs`
+--
+
+CREATE TABLE `blogs` (
+  `id` int(255) NOT NULL,
+  `title` varchar(200) NOT NULL,
+  `field` varchar(50) NOT NULL,
+  `writes` varchar(5000) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `blogs`
+--
+
+INSERT INTO `blogs` (`id`, `title`, `field`, `writes`) VALUES
+(2, 'Blockchain assisted brain tumor prediction by using swin transformer', 'blockchain', 'The safe and effective storage and exchange of medical photographs is essential for the proper functioning of modern healthcare. However, older systems often encounter issues regarding data accessibility and security. This is the specific scenario where blockchain technology is applicable. Blockchain technology is most useful in this particular situation. The innovative nature of blockchain technology makes it an attractive solution to the persistent problems of data integrity, security, and interoperability. The findings of this study provide a thorough framework for healthcare organisations to use in the safe and distributed administration of medical pictures. The suggested solution solves important problems with storing, retrieving, and sharing sensitive medical imaging data by using the Ethereum blockchain with the help of the Hardhat network, IPFS storage, smart contracts, the Advanced Encryption Standard (AES), and access control methods. By utilising blockchain technology, the framework guarantees that medical photos are more secure, immutable, and traceable. Smart contracts govern access control, ensuring that only authorised individuals within the hospital or organisation can interact with the stored data. Data redundancy and resilience are enhanced by IPFS storage\'s increasing decentralisation. The combination of these technologies creates a strong solution that protects patient privacy and helps healthcare workers save time and operate more efficiently by giving them secure access to medical pictures. Within the framework of healthcare facilities\' medical image management, our research delves into the specifics of implementing a blockchain-based system, including its advantages. The results add to the continuing discussion about how blockchain technology can improve healthcare data management and security.'),
+(3, 'Blockchain assisted brain tumor prediction by using swin transformer', 'machineLearning', 'ZongRen et al. present that [12] They are using the DenseTrans model to segment brain tumours more accurately by merging blockchain technology with the Swin Transformer. The combined effort highlights the significance of teamwork in addressing computer complexity by achieving higher accuracy in the Whole Tumour (WT) and Enhancing Tumour (ET) domains. DenseTrans is excellent in capturing long-distance relationships, improving segmentation accuracy, despite certain limits with regard to specificity and flexibility.\r\n'),
+(4, 'Networking technology', 'networking', 'Meshram et al.\'s represent [13], The researchers present a brand-new technique for deep learning and Swin Transformers-based brain tumour diagnosis. Their method, which analyses about 31,000 MRI pictures, tries to increase the precision of medical imaging. With the help of an intuitive application, the suggested approach generates PDF reports for medical specialists as a cloud-based application programming interface. Although the study demonstrates the viability of the model and compares its performance, it is limited in its scope by not looking at a wider range of current methodologies.\r\n\r\n'),
+(5, 'hwgqdtgsdvywv', 'networking', 'Hatamizadeh et al. proposed that [7] The researchers present a brand-new technique for deep learning and Swin Transformers-based brain tumour diagnosis. Their method, which analyses about 31,000 MRI pictures, tries to increase the precision of medical imaging. With the help of an intuitive application, the suggested approach generates PDF reports for medical specialists as a cloud-based application programming interface. Although the study demonstrates the viability of the model and compares its performance, it is limited in its scope by not looking at a wider range of current methodologies.\r\n\r\n');
 
 -- --------------------------------------------------------
 
@@ -135,12 +178,64 @@ CREATE TABLE `members` (
 
 INSERT INTO `members` (`id`, `gid`, `gname`, `memid`, `mname`, `topic`, `status`) VALUES
 (13, '12', 'Griffyndor', '011201261', 'Habib Ahashan', 'Machine Learning', 'Accepted'),
-(16, '12', 'Griffyndor', '011202135', '$Faria Akter', 'Machine Learning', 'Accepted'),
+(16, '12', 'Griffyndor', '011202135', 'Faria Akter', 'Machine Learning', 'Accepted'),
 (18, '14', 'The Pirates ', '011201142', ' Israt Jahan Khan', 'Networking ', 'Accepted'),
 (19, '15', 'Hufflepuff ', '011201088', ' Fashat Bin Faruk', 'Blockchain', 'Accepted'),
 (20, '16', 'The Gladiators ', '011201403', ' Dibosh Rajbongshi', 'Machine Learning ', 'Accepted'),
-(21, '12', 'Griffyndor', '011213171', 'Md.A Tareq', 'Machine Learning', 'Accepted'),
-(22, '12', 'Griffyndor', '011203023', 'Sabbir Hossain ', 'Machine Learning', 'Accepted');
+(22, '12', 'Griffyndor', '011203023', 'Sabbir Hossain ', 'Machine Learning', 'Accepted'),
+(23, '12', 'Griffyndor', '011201261', 'Habib Ahashan', 'Machine Learning', 'Pending');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `msg`
+--
+
+CREATE TABLE `msg` (
+  `id` int(255) NOT NULL,
+  `gid` varchar(50) NOT NULL,
+  `mentor` varchar(50) NOT NULL,
+  `msg` varchar(500) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `msg`
+--
+
+INSERT INTO `msg` (`id`, `gid`, `mentor`, `msg`) VALUES
+(2, '12', 'Suman Ahmed', 'In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content. Lorem ipsum may be used as a placeholder before final copy is available');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `notes`
+--
+
+CREATE TABLE `notes` (
+  `id` int(11) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `description` text NOT NULL,
+  `group_id` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `progress`
+--
+
+CREATE TABLE `progress` (
+  `id` int(255) NOT NULL,
+  `gid` varchar(50) NOT NULL,
+  `value` int(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `progress`
+--
+
+INSERT INTO `progress` (`id`, `gid`, `value`) VALUES
+(5, '12', 70);
 
 -- --------------------------------------------------------
 
@@ -213,23 +308,88 @@ INSERT INTO `signup` (`id`, `name`, `u_id`, `email`, `password`, `verification_c
 (76, 'Pritam Gupta Jitu', '011202301', 'pgupta202301@bscse.uiu.ac.bd', '81dc9bdb52d04dc20036dbd8313ed055', 0),
 (77, 'Faria Akter', '011202135', 'fakter202135@bscse.uiu.ac.bd', '81dc9bdb52d04dc20036dbd8313ed055', 0),
 (78, 'Md.A Tareq', '011213171', 'mtareq213171@bscse.uiu.ac.bd', '81dc9bdb52d04dc20036dbd8313ed055', 0),
-(79, 'Sabbir Hossain ', '011203023', 'msourav203023@bscse.uiu.ac.bd', '81dc9bdb52d04dc20036dbd8313ed055', 0);
+(79, 'Sabbir Hossain ', '011203023', 'msourav203023@bscse.uiu.ac.bd', '81dc9bdb52d04dc20036dbd8313ed055', 0),
+(80, 'Habib', '0112003261', 'jahidmr75@gmail.com', '81dc9bdb52d04dc20036dbd8313ed055', 0);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `verification`
+-- Table structure for table `smsg`
 --
 
-CREATE TABLE `verification` (
+CREATE TABLE `smsg` (
   `id` int(255) NOT NULL,
-  `u_id` varchar(200) NOT NULL,
-  `verification_code` varchar(200) NOT NULL
+  `gid` varchar(50) NOT NULL,
+  `msgs` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `smsg`
+--
+
+INSERT INTO `smsg` (`id`, `gid`, `msgs`) VALUES
+(1, '12', 'Hi'),
+(2, '12', 'hello\r\n'),
+(3, '12', 'hi');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `students`
+--
+
+CREATE TABLE `students` (
+  `id` int(11) NOT NULL,
+  `sid` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `department` varchar(255) NOT NULL,
+  `aboutme` text NOT NULL,
+  `completeproj` varchar(255) NOT NULL,
+  `interests` text NOT NULL,
+  `publication` varchar(255) NOT NULL,
+  `profilePic` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `students`
+--
+
+INSERT INTO `students` (`id`, `sid`, `name`, `email`, `department`, `aboutme`, `completeproj`, `interests`, `publication`, `profilePic`) VALUES
+(2, '011201261', 'Habib Ahashan', 'mhabib201261@bscse.uiu.ac.bd', 'CSE', 'Hello, I am Habib', '5', 'Machine Learning', 'No Publication', 'uploads/397953743_2026364671080503_6259154799941894798_n.jpg');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tprofile`
+--
+
+CREATE TABLE `tprofile` (
+  `id` int(255) NOT NULL,
+  `tid` varchar(50) NOT NULL,
+  `biography` varchar(2000) NOT NULL,
+  `education` varchar(2000) NOT NULL,
+  `activities` varchar(2000) NOT NULL,
+  `publication` varchar(2000) NOT NULL,
+  `image_path` varchar(500) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `tprofile`
+--
+
+INSERT INTO `tprofile` (`id`, `tid`, `biography`, `education`, `activities`, `publication`, `image_path`) VALUES
+(3, '2', 'Consultancy (June’11 –Dec’2012): ATI Limited, Uttara, Dhaka  Responsibilities:  Worked as the process analyst in the different projects. Conducted IT Audit at BEPZA and RJSC (Register of Joint Stock Company) between July’11 to June’12 under world bank funded project. Design and determining the standard approaches for practicing Agile Methodology for developing different project. Consultancy (Jan’11 – July’11): Premium Web Cart, An outsourcing software company, 5rd Floor, House # 381, Road # 28, DOHS, Mohakhali,Dhaka-1212.     Responsibilities:  Design and determining the standard approaches for practicing Agile Methodology for developing different project. Worked as the process analyst in the different projects. Conducting the Technical Resources recruitment process    Consultancy (Jan’09 – Nov’09):Athena Software Associates Limited, An outsourcing software company, 3rd Floor, House # 47-72, Road # 08,Block # C, Niketon,Gulshan,Dhaka-1211.  Responsibilities:  Determining the standard approaches for practicing', 'PhD Researcher (cont. Dept. of CSE at Jahangir Nagar University, Savar Dhaka). PhD Researcher, Universite Lumiere Lyon 2, Lyon, France. (January 25, 2010 – November 24, 2010 )  M.Sc. Engg. in Computer Science and Engineering (CSE), Bangladesh University of Engineering and Technology (BUET), Dhaka, Bangladesh.  B.Sc. Engg. in Computer Science and Engineering (CSE), Bangladesh University of Engineering and Technology (BUET), Dhaka, 1997.  H.S.C. from Kushtia Govt. College with 1st Division, Jessore Board, 1990.  S.S.C. from Kushtia Zilla School with 1st Division, Jessore Board, 1988.', 'Artificial Intelligence, Machine Translation, Information Technology Audit, System Study, Process Analysis, Business Intelligence, Bangla Speech Recognition, Neural Networks, Optimization techniques (Ant Colony Optimization, Particle Swarm Optimization) etc..', 'Journals:  1. Foyzul Hasan, Rokibul Alam Kotwal, Suman Ahmmed, BKM Mizanur Rahman,Tasneem Halim and Mohammad Nurul Huda, “Gender Factor Supression for Bangla ASR,” “Information and Communication Technology”, Vol.22, No.1, 2013, International Journal of Tomography & Simulation, December 2012.  2. Faisal Muhammad Shah, Khairul Hasan, Mohammad Moinul Hoque, and Suman Ahmmed, “Architecture and Weight Optimization of ANN Using Sensitive Analysis and Adaptive Particle Swarm Optimization”, International Journal of Computer Science and Network Security, IJCSNS, vol.10, no.8, pp. 103–111, Aug. 2010.  3. Md. Khairul Hasan, Mohammad Asif Ashraf Khan, Suman Ahmmed,  and Ahmed Yousuf Saber, “An Efficient Hybrid Model to Load Forecasting”,International Journal of Computer Science and Network Security, IJCSNS, vol.10, no.8, pp. 61–68, Aug. 2010.  4. Suman Ahmmed, Khondaker Abdullah-Al-Mamun, Md. Monirul Islam “A Novel Algorithm for Designing Three Layered Artificial Neural Networks”, International Journal of Soft Computing,', 'uploads/sa.jpg');
 
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `admin`
+--
+ALTER TABLE `admin`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `application`
@@ -241,6 +401,12 @@ ALTER TABLE `application`
 -- Indexes for table `assign`
 --
 ALTER TABLE `assign`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `blogs`
+--
+ALTER TABLE `blogs`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -262,15 +428,45 @@ ALTER TABLE `members`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `msg`
+--
+ALTER TABLE `msg`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `notes`
+--
+ALTER TABLE `notes`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `progress`
+--
+ALTER TABLE `progress`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `signup`
 --
 ALTER TABLE `signup`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `verification`
+-- Indexes for table `smsg`
 --
-ALTER TABLE `verification`
+ALTER TABLE `smsg`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `students`
+--
+ALTER TABLE `students`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tprofile`
+--
+ALTER TABLE `tprofile`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -278,15 +474,27 @@ ALTER TABLE `verification`
 --
 
 --
+-- AUTO_INCREMENT for table `admin`
+--
+ALTER TABLE `admin`
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT for table `application`
 --
 ALTER TABLE `application`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `assign`
 --
 ALTER TABLE `assign`
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `blogs`
+--
+ALTER TABLE `blogs`
   MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
@@ -305,19 +513,49 @@ ALTER TABLE `groups`
 -- AUTO_INCREMENT for table `members`
 --
 ALTER TABLE `members`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+
+--
+-- AUTO_INCREMENT for table `msg`
+--
+ALTER TABLE `msg`
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `notes`
+--
+ALTER TABLE `notes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT for table `progress`
+--
+ALTER TABLE `progress`
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `signup`
 --
 ALTER TABLE `signup`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=80;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=81;
 
 --
--- AUTO_INCREMENT for table `verification`
+-- AUTO_INCREMENT for table `smsg`
 --
-ALTER TABLE `verification`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `smsg`
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `students`
+--
+ALTER TABLE `students`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `tprofile`
+--
+ALTER TABLE `tprofile`
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
